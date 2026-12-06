@@ -33,6 +33,7 @@
                 <th>#</th>
                 <th>العنوان</th>
                 <th>الوصف</th>
+                <th>إجراءات</th>
             </tr>
         </thead>
         <tbody>
@@ -41,6 +42,14 @@
                 <td>{{ $task->id }}</td>
                 <td>{{ $task->title }}</td>
                 <td>{{ $task->description }}</td>
+                <td>
+                    <a href="/tasks/{{ $task->id }}/edit" class="btn btn-sm btn-warning">تعديل</a>
+                    <form action="/tasks/{{ $task->id }}" method="POST" class="d-inline">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-sm btn-danger">حذف</button>
+                    </form>
+                </td>
             </tr>
             @endforeach
         </tbody>

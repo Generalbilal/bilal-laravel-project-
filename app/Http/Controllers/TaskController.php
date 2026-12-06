@@ -24,4 +24,27 @@ class TaskController extends Controller
 
         return redirect('/tasks');
     }
+
+    public function edit($id)
+    {
+        $task = DB::table('tasks')->where('id', $id)->first();
+        return view('tasks.edit', ['task' => $task]);
+    }
+
+    public function update(Request $request, $id)
+    {
+        DB::table('tasks')->where('id', $id)->update([
+            'title' => $request->title,
+            'description' => $request->description,
+            'updated_at' => now(),
+        ]);
+
+        return redirect('/tasks');
+    }
+
+    public function destroy($id)
+    {
+        DB::table('tasks')->where('id', $id)->delete();
+        return redirect('/tasks');
+    }
 }
